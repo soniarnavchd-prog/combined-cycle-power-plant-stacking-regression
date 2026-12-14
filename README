@@ -1,0 +1,139 @@
+# Combined Cycle Power Plant — Stacking Regression
+
+An end-to-end Machine Learning project that predicts the electrical power output of a Combined Cycle Power Plant using environmental measurements and a manually implemented Stacking Ensemble.
+
+## Project Overview
+
+The objective is to predict electrical power output (PE) using four environmental features:
+
+- Ambient Temperature (AT)
+- Exhaust Vacuum (V)
+- Ambient Pressure (AP)
+- Relative Humidity (RH)
+
+The project explores individual regression algorithms and investigates whether combining their predictions through Stacking Ensemble Learning improves performance.
+
+## Dataset
+
+**Source:** [UCI Machine Learning Repository — Combined Cycle Power Plant](https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant)
+
+- Original observations: 9,568
+- Features: 4
+- Target: PE (Electrical Power Output)
+- Missing values: 0
+- Duplicate records removed: 41
+- Final observations: 9,527
+
+## Tech Stack
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Scikit-learn
+- Jupyter Notebook
+
+## Project Workflow
+
+1. Dataset auditing and exploratory data analysis.
+2. Duplicate removal and preprocessing.
+3. Train-test split (80:20).
+4. Individual model development.
+5. Five-fold cross-validation.
+6. Out-of-Fold (OOF) prediction generation.
+7. Manual Stacking Ensemble implementation.
+8. Model evaluation and visual analysis.
+9. Reusable power-output prediction function.
+
+## Models Implemented
+
+### Base Models
+
+- Decision Tree Regressor
+- Random Forest Regressor
+- Support Vector Regression (SVR)
+
+### Meta-model
+
+- Ridge Regression
+
+OOF predictions were generated using `cross_val_predict()` to train the Ridge meta-model without using in-sample predictions from the base models.
+
+## Model Performance
+
+Final evaluation on the held-out test dataset:
+
+| Model | R² | MAE | RMSE |
+|---|---:|---:|---:|
+| Decision Tree | 0.92457 | 3.13782 | 4.70832 |
+| Random Forest | 0.95957 | 2.41662 | 3.44713 |
+| SVR | 0.93886 | 3.18713 | 4.23887 |
+| **Stacking Ensemble** | **0.95958** | **2.41382** | **3.44645** |
+
+The Stacking Ensemble achieved a marginal improvement over the strongest individual model, Random Forest.
+
+## Cross-Validation
+
+Five-fold cross-validation results for the individual base models:
+
+| Model | Mean R² |
+|---|---:|
+| Decision Tree | 0.92777 |
+| Random Forest | 0.95977 |
+| SVR | 0.93945 |
+
+Random Forest showed the strongest average validation performance.
+
+## Visual Analysis
+
+The notebook includes:
+
+- Correlation analysis and feature relationships.
+- Actual vs Predicted scatter plot.
+- Residual analysis.
+
+The residual analysis revealed that most prediction errors were concentrated around zero, although some larger errors and negative outliers were present.
+
+## Key Learnings
+
+- Data auditing and exploratory data analysis.
+- Feature scaling and ML pipelines.
+- Decision Tree, Random Forest and SVR.
+- Bagging and Stacking Ensemble Learning.
+- K-Fold Cross-Validation.
+- Out-of-Fold predictions.
+- Ridge Regression as a meta-model.
+- Regression evaluation using R², MAE and RMSE.
+- Residual analysis and prediction interpretation.
+
+## Running the Project
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/combined-cycle-power-plant-stacking-regression.git
+   ```
+
+2. Enter the project directory:
+
+   ```bash
+   cd combined-cycle-power-plant-stacking-regression
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Download the dataset from the UCI source linked above.
+
+5. Open `Stacking_ensemble.ipynb` in Jupyter Notebook and run the cells.
+
+## Conclusion
+
+This project demonstrates a complete regression workflow, from data investigation and preprocessing to ensemble learning, evaluation and prediction on new observations.
+
+Random Forest emerged as the strongest individual model, while the manually implemented Stacking Ensemble achieved a very small improvement across all three test metrics.
+
+The project reinforced an important ML engineering principle: more complex models do not automatically guarantee meaningful improvements. Model performance must be evaluated and interpreted objectively.
